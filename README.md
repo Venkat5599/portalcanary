@@ -13,6 +13,7 @@
 [![Watch the demo](https://img.shields.io/badge/▶%20watch%20the%20demo-video-c4302b)](https://youtu.be/dV6r8IFqzck)
 [![Open the dashboard](https://img.shields.io/badge/▶%20open%20the%20dashboard-live-111827)](https://portal-canary-app.vercel.app/dashboard)
 [![Pitch deck](https://img.shields.io/badge/pitch%20deck-slides-111827)](https://portal-canary-app.vercel.app/deck)
+[![Mainnet](https://img.shields.io/badge/mainnet-Portaldot%20V3%20Live-16a34a)](#mainnet-deployment)
 [![Testnet](https://img.shields.io/badge/testnet-Portaldot%20V3-111827)](docs/TESTNET.md)
 [![Verify every run](https://img.shields.io/badge/verify%20every%20run-one%20command-111827)](#verify-every-claim-in-one-command)
 [![Honesty table](https://img.shields.io/badge/honesty%20table-what's%20real-111827)](#whats-real-vs-pending--the-honesty-table)
@@ -38,6 +39,21 @@ Click the image to watch on YouTube: a run against today's mainnet state, the fu
 
 More views in [Screenshots](#screenshots).
 
+## Mainnet deployment
+
+Portal Canary's `CanaryAnchor` contract is deployed on **Portaldot V3 Mainnet** (PortaldotV3 Live). It keeps no storage: every call writes its data into an on-chain log, so a run record sent to it costs only the call fee.
+
+| | |
+|---|---|
+| Network | **Portaldot V3 Mainnet** (PortaldotV3 Live), `wss://live-v3-node.portaldot.dev` |
+| Contract | `0x3d405559ae9f4263bac1ec29bae0b793e5a9693e` |
+| Contract account | [`5DT1tXKLHo2G8aDs6uDDx36dFPmsVZ6W788zJZsPUmChAHqR`](https://scanner-live-v3.portaldot.dev/#/accounts/5DT1tXKLHo2G8aDs6uDDx36dFPmsVZ6W788zJZsPUmChAHqR) |
+| Deploy | `revive.instantiateWithCode`, extrinsic [`1305351-1`](https://scanner-live-v3.portaldot.dev/#/extrinsics/1305351-1) in block [#1,305,351](https://scanner-live-v3.portaldot.dev/#/blocks/1305351), finalized, `ExtrinsicSuccess` |
+| Deployer | [`5GEXs8zz7giva7C2FcoLmTM4TgH6HgzSPZF7Qzj8n742tiVx`](https://scanner-live-v3.portaldot.dev/#/accounts/5GEXs8zz7giva7C2FcoLmTM4TgH6HgzSPZF7Qzj8n742tiVx) |
+| Explorer | [scanner-live-v3.portaldot.dev](https://scanner-live-v3.portaldot.dev) |
+
+Check it yourself: open the deploy extrinsic on the explorer and look for the `revive(Instantiated)` event naming the contract above.
+
 ## Testnet deployment
 
 | | |
@@ -56,6 +72,7 @@ Read on 29 Oct 2026 at mainnet #2,747,431 and V3 #238,232.
 
 | Surface | Status | The evidence |
 |---|---|---|
+| `CanaryAnchor` (V3 Mainnet) | deployed | `0x3d405559ae9f4263bac1ec29bae0b793e5a9693e`, deploy extrinsic [`1305351-1`](https://scanner-live-v3.portaldot.dev/#/extrinsics/1305351-1) on Portaldot V3 Mainnet; see [Mainnet deployment](#mainnet-deployment) |
 | Dashboard | live | [portal-canary-app.vercel.app/dashboard](https://portal-canary-app.vercel.app/dashboard); 38 browser checks pass against the production URL |
 | Runs on mainnet state | live | run `bbbf22879a6a` forked mainnet #2,747,424 (4,716 accounts) and caught `halve-reserved` destroying 286.305 POT |
 | On-chain records (V3 testnet) | 24 recorded, 24 verified | [`scripts/verify-runs.sh`](scripts/verify-runs.sh) output [below](#verify-every-claim-in-one-command), run with no Rust toolchain |
@@ -90,6 +107,7 @@ candidate .wasm ──► fork mainnet @ finalized block ──► setCode on th
 ## Table of contents
 
 - [Demo video](#demo-video)
+- [Mainnet deployment](#mainnet-deployment)
 - [Testnet deployment](#testnet-deployment)
 - [Live status](#live-status)
 - [See it in one command](#-see-it-in-one-command)
@@ -428,6 +446,8 @@ V3 is a new chain, not an upgrade of mainnet: applied to mainnet it would halt b
 | Every recorded run verifies | real; 6 of 6 in the script output above |
 | Every run is recorded on V3 | **no**: 11 of 17 kept runs aren't. 8 predate records, 2 ran while the key had no tPOT, and 1 clashed on a nonce before the retry existed |
 | The fork runs mainnet's exact runtime | **no**: mainnet's storage, on the dev node's runtime and consensus. Mainnet's runtime and the public source differ in constants, not storage layout |
+| A Portal Canary contract is deployed on Portaldot V3 Mainnet | real; `CanaryAnchor` at `0x3d405559ae9f4263bac1ec29bae0b793e5a9693e`, extrinsic `1305351-1` |
+| Run records are sent to the mainnet contract | **not yet**: the contract is deployed; runs are still recorded as `system.remark` on V3 testnet |
 | Upgrades are tested on mainnet itself | **no, by design**: `setCode` is refused on any `Live` chain |
 | The `injected` runtimes are Portaldot bugs | **no**: `ed100x`, `fee10x` and `halve-reserved` are test runtimes with labelled, committed patches |
 | The daily check runs every day | scheduled; ran twice on 29 Oct 2026 (first failed on the nonce clash, second passed) |
